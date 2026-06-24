@@ -1,0 +1,15 @@
+# Development- and CI-only dependencies: linting, type checking, and tests.
+# These are intentionally NOT installed into the production image; the
+# Dockerfile installs only requirements.txt to keep the runtime image small
+# and reduce attack surface. Install locally / in CI with:
+#   pip install -r requirements-dev.txt
+-r requirements.txt
+
+pytest==8.3.5
+pytest-django==4.9.0
+pytest-cov==6.1.1
+factory-boy==3.3.1
+ruff==0.9.10
+mypy==1.14.1
+types-PyJWT>=1.7.2
+django-stubs>=5.1.0
