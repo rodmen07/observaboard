@@ -18,7 +18,7 @@ jobs:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
         ports: ["5432:5432"]
-        options: >-
+        options: >
           --health-cmd pg_isready
           --health-interval 10s
           --health-timeout 5s
@@ -37,6 +37,9 @@ jobs:
       - name: Lint with ruff
         run: ruff check .
 
+      - name: Type check
+        run: mypy . --ignore-missing-imports
+
       - name: Collect static files
         run: python manage.py collectstatic --noinput
         env:
@@ -47,3 +50,10 @@ jobs:
         env:
           SECRET_KEY: test-secret-key-ci-only
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/observaboard_test
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage.xml
+          flags: observaboard
+          fail_ci_if_error: false
